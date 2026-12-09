@@ -1,0 +1,44 @@
+{
+    "version": "0.4.7",
+    "description": "Local-first GPU-accelerated Markdown editor",
+    "homepage": "https://gns.sh",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://gns.sh"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://s3.gns.sh/releases/v0.4.7/genius-0.4.7-windows-x86_64.exe#/genius.exe",
+            "hash": "590b38a4cd937cad35cfacfd94255ee43881e4f301c59e7053fc3aaed9d1646b"
+        },
+        "arm64": {
+            "url": "https://s3.gns.sh/releases/v0.4.7/genius-0.4.7-windows-aarch64.exe#/genius.exe",
+            "hash": "5704c13470f837ba0e2297fa50b93c234374780e90270c6f002109a00b517fee"
+        }
+    },
+    "bin": "genius.exe",
+    "shortcuts": [
+        [
+            "genius.exe",
+            "Genius"
+        ]
+    ],
+    "checkver": {
+        "url": "https://s3.gns.sh/channels/stable/latest.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://s3.gns.sh/releases/v$version/genius-$version-windows-x86_64.exe#/genius.exe"
+            },
+            "arm64": {
+                "url": "https://s3.gns.sh/releases/v$version/genius-$version-windows-aarch64.exe#/genius.exe"
+            }
+        },
+        "hash": {
+            "url": "https://s3.gns.sh/releases/v$version/SHA256SUMS",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}
